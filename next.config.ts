@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
+  agentRules: false,
   experimental: { globalNotFound: true },
   async headers() {
     return [

@@ -15,21 +15,21 @@ const a = (href, label) => `<a href="${href}">${esc(label)}</a>`;
 function html(c) {
   const d = c.cvDoc;
   return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><title>${person.fullName}, ${d.role}</title>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;700&display=block" rel="stylesheet"><style>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=block" rel="stylesheet"><style>
 @page{size:Letter;margin:0}*{box-sizing:border-box;margin:0}
-body{font:400 9.4pt/1.32 "Zilla Slab",serif;color:#1c1013;width:8.5in}
-header{background:#6b1026;color:#fff;padding:.3in .6in .28in;display:grid;grid-template-columns:1fr ${c.lang === "es" ? ".98in" : "0"};gap:.3in;align-items:center}
-h1{font-size:27pt;line-height:.95;letter-spacing:-.03em;color:#f5b700}
-.role{font-size:13pt;font-weight:700;margin:5pt 0 7pt}
+body{font:400 8.5pt/1.36 "Mona Sans",sans-serif;color:#111114;width:8.5in}
+header{background:#060607;color:#fff;padding:.3in .6in .28in;display:grid;grid-template-columns:1fr ${c.lang === "es" ? ".98in" : "0"};gap:.3in;align-items:center}
+h1{font-size:25pt;line-height:.98;letter-spacing:-.04em;font-weight:680;font-stretch:110%;color:#f4f4f2}
+.role{font-size:12pt;font-weight:600;margin:5pt 0 7pt}
 .contact{display:flex;flex-wrap:wrap;gap:1pt 14pt}
 a{color:inherit;text-decoration:none}
 header img{width:.98in;height:1.22in;object-fit:cover;object-position:50% 20%}
 main{padding:.2in .6in .22in;display:grid;gap:8pt}
-h2{font-size:13.5pt;line-height:1.1;letter-spacing:-.01em;color:#6b1026;margin-bottom:4pt}
-h3{font-size:10.4pt;font-weight:700;line-height:1.25}
-.row{display:flex;justify-content:space-between;gap:14pt;align-items:baseline}.row span{white-space:nowrap;color:#5b4f52}
-.job+.job{margin-top:6pt}ul{padding-left:11pt}li::marker{color:#6b1026}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 .34in}.study+.study{margin-top:4.5pt}.study p{color:#5b4f52}
+h2{font-size:12.5pt;line-height:1.1;letter-spacing:-.025em;font-weight:680;font-stretch:108%;color:#060607;margin-bottom:4pt}
+h3{font-size:9.2pt;font-weight:650;line-height:1.25}
+.row{display:flex;justify-content:space-between;gap:14pt;align-items:baseline}.row span{white-space:nowrap;color:#55555c}
+.job+.job{margin-top:6pt}ul{padding-left:11pt}li::marker{color:#77777f}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 .34in}.study+.study{margin-top:4.5pt}.study p{color:#55555c}
 b{font-weight:700}section{break-inside:avoid}.tight p+p{margin-top:2.2pt}
 </style></head><body><header><div><h1>${person.fullName}</h1><p class="role">${d.role}</p><div class="contact">
 ${a(`tel:+${person.phone}`, person.phoneLabel)}${a(`mailto:${person.email}`, person.email)}<span>${d.place}</span>

@@ -1,7 +1,7 @@
 // Datos de contacto. Cambiar aquí los cambia en la página y en las hojas de vida (npm run cv).
 export const person = {
-  name: "Juan Sebastian Aranda",
-  fullName: "Juan Sebastian Aranda Lozano",
+  name: "Juan Sebastian Aranda Lozano",
+  fullName: "Juan Sebastian Aranda Lozano Lozano",
   phone: "573181813313",
   phoneLabel: "+57 318 181 3313",
   email: "jsebasaranda2007@hotmail.com",

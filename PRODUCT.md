@@ -12,16 +12,17 @@ Dueños de negocios que necesitan un sitio, pedidos en línea o un kiosco, y rec
 
 ## Product Purpose
 
-Portafolio de Juan Sebastian Aranda, en español e inglés. Debe conseguir dos cosas con el mismo peso: que un cliente le escriba por WhatsApp y que un reclutador descargue la hoja de vida.
+Portafolio de Juan Sebastian Aranda Lozano, en español e inglés. Debe conseguir dos cosas con el mismo peso: que un cliente le escriba por WhatsApp y que un reclutador descargue la hoja de vida.
 
 ## Positioning
 
-Construye kioscos de autoatención completos: la pantalla, el servidor, el pago y la factura. La página funciona como uno: se recorre el menú de proyectos y se arma un pedido.
+Construye plataformas web completas: la pantalla que toca el cliente y todo lo que pasa detrás. La página es oscura y la iluminan las pantallas de sus proyectos.
 
 ## Capabilities and Constraints
 
-- Next.js estático, sin base de datos ni formularios con servidor. El pedido sale por WhatsApp o correo.
-- Quikly Go va con captura y enlace. Quikly Parking se describe, sin captura ni enlace.
+- Next.js estático, sin base de datos ni formularios con servidor. El contacto sale por WhatsApp o correo.
+- No se muestran Quikly Parking, Lila, Intelligent Nutrition, Emisor ni Nova Control.
+- Pagos y facturación se mencionan solo como "integración", sin nombrar proveedores.
 - Contacto: +57 318 181 3313 y jsebasaranda2007@hotmail.com. LinkedIn y GitHub sin cambios.
 - La hoja de vida no lleva cédula ni teléfonos de terceros.
 

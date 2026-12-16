@@ -1,6 +1,6 @@
-# Portafolio de Juan Sebastian Aranda
+# Portafolio de Juan Sebastian Aranda Lozano
 
-Sitio personal en español (`/`) e inglés (`/en`). Next.js, TypeScript y CSS propio, todo estático.
+Sitio personal en español (`/`) e inglés (`/en`). Next.js, TypeScript, GSAP, WebGL y CSS propio, todo estático. Las decisiones de diseño están en `DESIGN.md`.
 
 ## Uso
 
@@ -20,7 +20,7 @@ npm run cv         # vuelve a generar las dos hojas de vida en PDF
 | Textos y proyectos en español | `src/content/es.ts` |
 | Textos y proyectos en inglés | `src/content/en.ts` |
 | Contenido de las hojas de vida | `scripts/cv.mjs` |
-| Imágenes | `public/img` |
+| Imágenes y grabaciones de los sitios | `public/img`, `public/video` |
 | Colores, letra y medidas | `src/app/globals.css` |
 
 `npm run cv` necesita Chrome o Edge instalado. Tras cambiar una hoja de vida hay que volver a publicar.
