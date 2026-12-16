@@ -6,7 +6,7 @@ export const en: Content = {
     title: "Juan Sebastian Aranda Lozano, full stack developer",
     description: "Full stack developer from Saldaña, Colombia. Complete web platforms, with payment and invoicing integration.",
   },
-  nav: { work: "Work", experience: "Experience", cv: "Résumé", contact: "Contact", skip: "Skip to content", other: "Español", otherHref: "/", otherLang: "es" },
+  nav: { work: "Work", experience: "Experience", cv: "Résumé", contact: "Contact", menu: "Menu", close: "Close", skip: "Skip to content", other: "Español", otherHref: "/", otherLang: "es" },
   hero: {
     role: "Full stack developer",
     text: "I build complete web platforms: the screen the customer touches and everything that happens behind it.",

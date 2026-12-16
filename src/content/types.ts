@@ -20,7 +20,7 @@ export type Study = { title: string; place: string; dates: string };
 export type Content = {
   lang: Lang;
   meta: { title: string; description: string };
-  nav: { work: string; experience: string; cv: string; contact: string; skip: string; other: string; otherHref: string; otherLang: Lang };
+  nav: { work: string; experience: string; cv: string; contact: string; menu: string; close: string; skip: string; other: string; otherHref: string; otherLang: Lang };
   hero: { role: string; text: string; cta: string; cv: string; alt: string };
   online: { title: string; intro: string; list: string; code: string; pause: string; play: string; projects: Project[] };
   offline: { title: string; intro: string; projects: Project[]; early: string; earlyLinks: { label: string; href: string }[] };
