@@ -1,4 +1,4 @@
-# Portafolio de Juan Sebastian Aranda
+# Portafolio de Juan Sebastian Aranda Lozano
 
 Sitio personal en español (`/`) e inglés (`/en`). Next.js, TypeScript y CSS propio, todo estático.
 
