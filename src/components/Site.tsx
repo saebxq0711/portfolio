@@ -191,8 +191,8 @@ export function Site({ c }: { c: Content }) {
 
         <section className="cv wrap" id="hoja-de-vida">
           <div className="sheet" data-reveal>
-            <a href={person.cv[c.lang]} {...ext} data-light={`/img/cv-${c.lang}.webp`}>
-              <Image src={`/img/cv-${c.lang}.webp`} width={900} height={1165} alt={c.cv.alt} sizes="(min-width: 960px) 34vw, 78vw" quality={85} />
+            <a href={person.cv[c.lang]} {...ext} data-light={`/img/hoja-${c.lang}.webp`}>
+              <Image src={`/img/hoja-${c.lang}.webp`} width={900} height={1165} alt={c.cv.alt} sizes="(min-width: 960px) 34vw, 78vw" quality={85} />
             </a>
           </div>
           <div className="cv-text">

@@ -18,7 +18,7 @@ function html(c) {
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=block" rel="stylesheet"><style>
 @page{size:Letter;margin:0}*{box-sizing:border-box;margin:0}
 body{font:400 8.5pt/1.36 "Mona Sans",sans-serif;color:#111114;width:8.5in}
-header{background:#060607;color:#fff;padding:.3in .6in .28in;display:grid;grid-template-columns:1fr ${c.lang === "es" ? ".98in" : "0"};gap:.3in;align-items:center}
+header{background:#060607;color:#fff;padding:.3in .6in .28in;display:grid;grid-template-columns:1fr .98in;gap:.3in;align-items:center}
 h1{font-size:25pt;line-height:.98;letter-spacing:-.04em;font-weight:680;font-stretch:110%;color:#f4f4f2}
 .role{font-size:12pt;font-weight:600;margin:5pt 0 7pt}
 .contact{display:flex;flex-wrap:wrap;gap:1pt 14pt}
@@ -34,7 +34,7 @@ b{font-weight:700}section{break-inside:avoid}.tight p+p{margin-top:2.2pt}
 </style></head><body><header><div><h1>${person.fullName}</h1><p class="role">${d.role}</p><div class="contact">
 ${a(`tel:+${person.phone}`, person.phoneLabel)}${a(`mailto:${person.email}`, person.email)}<span>${d.place}</span>
 ${a(person.site, person.siteLabel)}${a(person.github, person.githubLabel)}${a(person.linkedin, person.linkedinLabel)}</div></div>
-${c.lang === "es" ? `<img src="data:image/webp;base64,${photo}" alt="">` : ""}</header><main>
+<img src="data:image/webp;base64,${photo}" alt=""></header><main>
 <section><h2>${d.profileTitle}</h2><p>${esc(d.profile)}</p></section>
 <section><h2>${d.jobsTitle}</h2>${c.experience.jobs.map((j) => `<div class="job"><div class="row"><h3>${esc(j.role)}. ${esc(j.place)}</h3><span>${esc(j.dates)}</span></div><ul>${j.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</section>
 <section class="tight"><h2>${d.projectsTitle}</h2>${d.projects.map((p) => `<p><b>${esc(p.name)}.</b> ${esc(p.text)}</p>`).join("")}</section>
