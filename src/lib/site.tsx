@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Zilla_Slab } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import type { Content } from "@/content/types";
 import { person } from "@/content/person";
 
-export const slab = Zilla_Slab({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-slab", display: "swap" });
+export const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
 
 // Cada despliegue usa su propio dominio, así las dos URL de Vercel funcionan sin tocar nada.
 export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : person.site;
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#f5b700" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#060607" };
 
 export function metadataFor(c: Content): Metadata {
   const path = c.lang === "es" ? "/" : "/en";
@@ -23,7 +23,7 @@ export function metadataFor(c: Content): Metadata {
     openGraph: {
       type: "profile", url: path, title: c.meta.title, description: c.meta.description,
       locale: c.lang === "es" ? "es_CO" : "en_US",
-      images: [{ url: "/img/compartir.jpg", width: 1200, height: 630, alt: c.hero.alt }],
+      images: [{ url: "/img/compartir-oscuro.jpg", width: 1200, height: 630, alt: c.hero.alt }],
     },
     twitter: { card: "summary_large_image" },
     verification: { google: "XcOHB5Us0EvXQf8Kb3BXiiP8kSwGTWV--tX9MJI6klk" },
@@ -35,7 +35,7 @@ const motionGuard = `document.documentElement.classList.add("js");setTimeout(fun
 
 export function Shell({ lang, children }: { lang: string; children: React.ReactNode }) {
   return (
-    <html lang={lang === "es" ? "es-CO" : "en"} className={slab.variable} suppressHydrationWarning>
+    <html lang={lang === "es" ? "es-CO" : "en"} className={mona.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionGuard }} />
       </head>
