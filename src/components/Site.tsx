@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Content, Project } from "@/content/types";
 import { person } from "@/content/person";
+import { Header } from "./Header";
 import { Down, Out } from "./icons";
 import { Light } from "./Light";
 import { PauseButton } from "./PauseButton";
@@ -75,16 +76,7 @@ export function Site({ c }: { c: Content }) {
       <a className="skip" href="#contenido">{c.nav.skip}</a>
       <Light />
 
-      <header className="bar">
-        <a className="mark" href="#inicio">Juan Aranda</a>
-        <nav>
-          <a className="wide" href="#proyectos">{c.nav.work}</a>
-          <a className="wide" href="#experiencia">{c.nav.experience}</a>
-          <a className="wide" href="#hoja-de-vida">{c.nav.cv}</a>
-          <a href="#contacto">{c.nav.contact}</a>
-          <a className="lang" href={c.nav.otherHref} hrefLang={c.nav.otherLang} lang={c.nav.otherLang}>{c.nav.other}</a>
-        </nav>
-      </header>
+      <Header t={c.nav} />
 
       <main id="contenido">
         <section className="hero" id="inicio">
@@ -190,11 +182,6 @@ export function Site({ c }: { c: Content }) {
         </section>
 
         <section className="cv wrap" id="hoja-de-vida">
-          <div className="sheet" data-reveal>
-            <a href={person.cv[c.lang]} {...ext} data-light={`/img/hoja-${c.lang}.webp`}>
-              <Image src={`/img/hoja-${c.lang}.webp`} width={900} height={1165} alt={c.cv.alt} sizes="(min-width: 960px) 34vw, 78vw" quality={85} />
-            </a>
-          </div>
           <div className="cv-text">
             <h2 data-reveal>{c.cv.title}</h2>
             <p data-reveal>{c.cv.text}</p>
@@ -203,6 +190,11 @@ export function Site({ c }: { c: Content }) {
                 <a key={l} className={`btn ${i ? "btn-soft" : "btn-full"}`} href={person.cv[l]} download><Down />{c.cv[l]}</a>
               ))}
             </div>
+          </div>
+          <div className="sheet" data-reveal>
+            <a href={person.cv[c.lang]} {...ext} data-light={`/img/hoja-${c.lang}.webp`}>
+              <Image src={`/img/hoja-${c.lang}.webp`} width={900} height={1165} alt={c.cv.alt} sizes="(min-width: 960px) 34vw, 78vw" quality={85} />
+            </a>
           </div>
         </section>
 

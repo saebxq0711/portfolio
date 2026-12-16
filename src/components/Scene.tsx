@@ -12,17 +12,53 @@ export function Scene() {
     (window as unknown as { __motion: boolean }).__motion = true;
     gsap.registerPlugin(ScrollTrigger);
 
-    // La barra se esconde al bajar y vuelve al subir.
+    // La barra siempre está a la vista y marca la sección actual.
     const bar = document.querySelector<HTMLElement>(".bar")!;
-    let last = scrollY;
+    const links = all("nav a", bar);
+    const parts = links.map((l) => document.querySelector<HTMLElement>(l.getAttribute("href")!)!);
     const onScroll = () => {
-      const y = scrollY;
-      if (Math.abs(y - last) < 6) return;
-      bar.toggleAttribute("data-away", y > last && y > innerHeight * 0.4);
-      bar.toggleAttribute("data-solid", y > innerHeight * 0.6);
-      last = y;
+      bar.toggleAttribute("data-solid", scrollY > 40);
+      let on = -1;
+      parts.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.3) on = i; });
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) on = parts.length - 1;
+      links.forEach((l, i) => (i === on ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current")));
     };
+    onScroll();
     addEventListener("scroll", onScroll, { passive: true });
+
+    // Enlaces internos: cerca se desliza; lejos se apaga la luz, salta y se vuelve a encender.
+    let lenis: Lenis | null = null;
+    const main = document.querySelector<HTMLElement>("main")!;
+    const jump = (e: MouseEvent) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]:not(.skip)');
+      const el = a && document.querySelector<HTMLElement>(a.getAttribute("href")!);
+      if (!a || !el || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      const where = () => Math.max(0, el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop || "0"));
+      const land = () => {
+        history.replaceState(null, "", el.id === "inicio" ? location.pathname : `#${el.id}`);
+        const title = el.querySelector<HTMLElement>("h1, h2");
+        title?.setAttribute("tabindex", "-1");
+        title?.focus({ preventScroll: true });
+      };
+      gsap.killTweensOf(main);
+      if (!lenis) { scrollTo({ top: where(), behavior: "instant" }); land(); return; }
+      if (Math.abs(where() - scrollY) < innerHeight * 1.6) {
+        gsap.to(main, { opacity: 1, duration: 0.2 });
+        lenis.scrollTo(where(), { duration: 0.9, force: true, onComplete: land });
+        return;
+      }
+      gsap.to(main, {
+        opacity: 0, duration: 0.18, ease: "power1.in",
+        onComplete: () => {
+          lenis?.scrollTo(where(), { immediate: true, force: true });
+          ScrollTrigger.update();
+          land();
+          gsap.to(main, { opacity: 1, duration: 0.5, delay: 0.12, ease: "power2.out" });
+        },
+      });
+    };
+    document.addEventListener("click", jump);
 
     const seen = new IntersectionObserver((entries) => {
       let n = 0;
@@ -38,9 +74,10 @@ export function Scene() {
 
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const lenis = new Lenis({ lerp: 0.11, anchors: true });
-      lenis.on("scroll", ScrollTrigger.update);
-      const tick = (t: number) => lenis.raf(t * 1000);
+      const smooth = new Lenis({ lerp: 0.11 });
+      lenis = smooth;
+      smooth.on("scroll", ScrollTrigger.update);
+      const tick = (t: number) => smooth.raf(t * 1000);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
 
@@ -64,7 +101,7 @@ export function Scene() {
 
       all(".job").forEach((el) => ScrollTrigger.create({ trigger: el, start: "top 62%", end: "bottom 38%", onToggle: (s) => el.toggleAttribute("data-on", s.isActive) }));
 
-      return () => { gsap.ticker.remove(tick); lenis.destroy(); };
+      return () => { gsap.ticker.remove(tick); smooth.destroy(); lenis = null; };
     });
 
     media.add("(prefers-reduced-motion: no-preference) and (min-width: 960px)", () => {
@@ -125,7 +162,7 @@ export function Scene() {
     });
 
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    return () => { media.revert(); seen.disconnect(); removeEventListener("scroll", onScroll); };
+    return () => { media.revert(); seen.disconnect(); removeEventListener("scroll", onScroll); document.removeEventListener("click", jump); };
   }, []);
   return null;
 }

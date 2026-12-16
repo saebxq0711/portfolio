@@ -6,7 +6,7 @@ export const es: Content = {
     title: "Juan Sebastian Aranda Lozano, desarrollador full stack",
     description: "Desarrollador full stack de Saldaña, Tolima. Plataformas web completas, con integración de pagos y facturación.",
   },
-  nav: { work: "Proyectos", experience: "Experiencia", cv: "Hoja de vida", contact: "Contacto", skip: "Saltar al contenido", other: "English", otherHref: "/en", otherLang: "en" },
+  nav: { work: "Proyectos", experience: "Experiencia", cv: "Hoja de vida", contact: "Contacto", menu: "Menú", close: "Cerrar", skip: "Saltar al contenido", other: "English", otherHref: "/en", otherLang: "en" },
   hero: {
     role: "Desarrollador full stack",
     text: "Construyo plataformas web completas: la pantalla que toca el cliente y todo lo que pasa detrás.",
